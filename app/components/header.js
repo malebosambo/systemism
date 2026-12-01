@@ -40,7 +40,9 @@ export default function Header() {
           <Image src={logo} alt="Company Logo" height={60} width={90} style={{ border: "1px solid #F9F9E1" }} />
         </Link>
       
-        <div className="SiteHeader__DesktopNav"><Navigation /></div>
+        <div className="SiteHeader__DesktopNav">
+          <Navigation />
+        </div>
         
         <button type="button" onClick={() => setMenuOpen((isOpen) => !isOpen)} className="SiteHeader__MenuButton" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="Site-Mobile-Navigation">
           <span className={`SiteHeader__MenuIcon${menuOpen ? "Is-Open" : ""}`} aria-hidden="True">
@@ -49,6 +51,7 @@ export default function Header() {
             <span />
           </span>
         </button>
+        
       </div>
       
       <div id="Site-Mobile-Navigation" className={`SiteHeader__MobilePanel${menuOpen ? "Is-Open" : ""}`} aria-hidden={!menuOpen}>

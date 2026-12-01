@@ -2006,7 +2006,9 @@ ul {
   
   .RootNav__Login, .RootNav__Signup {
     align-items: center;
+    border: 1px solid rgb(247 246 223 / 45%);
     border-radius: 7px;
+    color: #fff;
     display: inline-flex;
     font-size: .88rem;
     font-weight: 700;
@@ -2019,10 +2021,6 @@ ul {
     width: 100%;
   }
 
-  .RootNav__Login { 
-    border: 1px solid rgb(247 246 223 / 45%);
-     color: #fff; 
-  }
   /*        
   .RootNav__Login, .RootNav__Signup { 
     min-height: 48px; 
@@ -2054,6 +2052,7 @@ ul {
     gap: 1.5rem;
     justify-content: space-between;
     margin: 0 auto;
+    max-width: 600px;
     min-height: 76px;
     padding: .7rem clamp(1.25rem, 4vw, 3.5rem);
     position: relative;

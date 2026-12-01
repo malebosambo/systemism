@@ -22,15 +22,16 @@ export default function UserNavigation() {
       console.error("Logout failed", error);
     }
   }
-  
+  /*
   if (!profile) {
     return <div style={{ display: "none" }}>Loading...</div>
   }
-  
+  */
   return ( 
     <>
       <div className="UserNav">
-        <div className="Menu_Nav_Link"><Link href="/dashboard">Dashboard</Link></div>
+        
+        <Link href="/dashboard">Dashboard</Link>
       
         <div>
           <div className="Menu_Nav_Link"><Link href="/investments">Investments</Link></div>
