@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from 'next/link';
 import Image from "next/image";
 import { useRouter, redirect } from "next/navigation";
@@ -11,38 +11,49 @@ import WalletGateway from "@/app/components/walletGateway";
 export default function Dashboard() {
   
   const { user, profile, loading } = useAuth();
-  
   const router = useRouter();
+  const [ walletSaving, setWalletSaving ] = useState(false);
+  const [ walletError, setWalletError ] = useState("");
   
   useEffect(() => {
 
-    if (loading === false && !user) {
+    if (!loading && !user) {
       router.replace("/login");
     }
   
   }, [user, loading, router]);
   
-  if (loading) {
+  if (loading || !user) {
     return <div>Loading...</div>
   }
   
-  if (!user) {
-    return null;
-  }
+  const greetingName = profile?.name?.trim() || user.displayName || user.email || "there";
+  const walletActivated = profile?.walletActivated === true;
   
-  if (!profile) {
-    return <div style={{ display: "none" }}>Loading profile...</div>
-  }
-  
-  const handleOnClick = async () => {
-    UpdateProfile({ walletActivated: true}, profile.id);
-    redirect("/dashboard");
-  }
-  
-  const profileType = profile.type;
-  const walletActivated = profile.walletActivated;
+  async function activateWallet() {
+    if (!profile?.id || walletSaving) return;
+    
+    setWalletError("");
+    setWalletSaving(true);
+    
+    try {
+      
+      await UpdateProfile({walletActivated:true}, profile.id);
+      
+      router.refresh();
+      
+    } catch (error) {
+      
+      console.error("Wallet activation update failed", error);
+      setWalletError("We couldn’t update your wallet status. Please try again.");
+      
+    } finally {
+      
+      setWalletSaving(false);
+      
+    }}
 
-  return (
+  return ( 
     <div className="DashboardPage">
       
       <div className="DashboardPage__Container">

@@ -71,7 +71,7 @@ ul {
   padding: 10px;
 }
 
-.SiteHeader {
+.SiteHeader, .UserHeader {
   margin: -8px -8px 0 -8px;
 }
 
@@ -2273,6 +2273,92 @@ ul {
     z-index: 1;
   }
   
+  .UserNav {
+    align-items: stretch;
+    color: #f6f7f0;
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+  }
+  
+  .UserNav__Links {
+    align-items: stretch; 
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+  }
+  
+  .UserNav__Link {
+    align-items: center;
+    border-radius: 7px;
+    color: #d8dacf;
+    display: inline-flex;
+    font-size: .96rem;
+    font-weight: 600;
+    gap: .4rem;
+    min-height: 48px;
+    padding: 0 .8rem;
+    text-decoration: none;
+    transition: background .15s ease, color .15s ease;
+    white-space: nowrap;
+  }
+  
+  .UserNav__Link:hover {
+    background: rgb(255 255 255 / 8%);
+    color: #fff;
+  }
+  
+  .UserNav__Link.Is-Active { 
+    background: rgb(247 246 223 / 12%);
+    color: #f7f6df;
+  }
+  
+  .UserNav__Icon {
+    align-items: center;
+    color: #e2e3d6;
+    display: inline-flex;
+    font-size: 1rem;
+    justify-content: center;
+    width: 18px;
+  }
+  
+  .UserNav__Footer {
+    border-left: 0;
+    border-top: 1px solid rgb(255 255 255 / 16%);
+    margin: 0;
+    padding: .85rem 0 0;
+  }
+  
+  .UserNav__Logout {
+    background: transparent;
+    border: 1px solid rgb(255 255 255 / 23%);
+    border-radius: 7px;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: .82rem;
+    font-weight: 700;
+    min-height: 46px;
+    padding: 0 .75rem;
+    width: 100%;
+  }
+  
+  .UserNav__Logout:hover {
+    background: rgb(255 255 255 / 9%);
+  }
+  
+  .UserNav__Link:focus-visible, .UserNav__Logout:focus-visible {
+    outline: 2px solid #e6e5c4;
+    outline-offset: 3px;
+  }
+  
+  .UserNav__Error {
+    color: #ffd1c9;
+    font-size: .82rem;
+    line-height: 1.5;
+    max-width: 220px;
+  }
+  
 }
 
 @media only screen and (min-width: 601px) and (max-width: 768px) {
@@ -3061,7 +3147,7 @@ ul {
   }
 
   .HomePage {
-    home-ink: #171815;
+    --home-ink: #171815;
     --home-muted: #66675f;
     --home-cream: #f7f6df;
     --home-paper: #fbfaf6;
@@ -4218,10 +4304,6 @@ ul {
     max-width: 520px;
   }
   
-  .HomeInvesting {
-    
-  }
-  
   .HomeInvestmentCard {
     background: var(--home-cream); 
     border: 1px solid #e8e6d5; 
@@ -4307,7 +4389,7 @@ ul {
   }
 
   .HomePage {
-    home-ink: #171815;
+    --home-ink: #171815;
     --home-muted: #66675f;
     --home-cream: #f7f6df;
     --home-paper: #fbfaf6;
@@ -5378,10 +5460,6 @@ ul {
     max-width: 520px;
   }
   
-  .HomeInvesting {
-    
-  }
-  
   .HomeInvestmentCard {
     background: var(--home-cream); 
     border: 1px solid #e8e6d5; 
@@ -5467,7 +5545,7 @@ ul {
   }
 
   .HomePage {
-    home-ink: #171815;
+    --home-ink: #171815;
     --home-muted: #66675f;
     --home-cream: #f7f6df;
     --home-paper: #fbfaf6;
@@ -5670,10 +5748,6 @@ ul {
   
   .HomeSection__Intro {
     max-width: 660px;
-  }
-  
-  .HomeSection__Intro--Light {
-    
   }
   
   .HomeSection__Intro > p:last-child, .HomeMarketplace__Copy > p:not(.HomeEyebrow), .HomeDirectory__Copy > p:not(.HomeEyebrow), .HomeAcademy__Content > p:not(.HomeEyebrow), .HomeAccelerator .HomeSection__Intro > p:not(.HomeEyebrow) { 
@@ -5991,7 +6065,7 @@ ul {
   }
   
   .RootNav__Signup > a { 
-    color: w;
+    color: white;
   }
         
   .RootNav__Signup:hover { 
@@ -6007,6 +6081,88 @@ ul {
   .RootNavGroup_Personal {
     display: flex;
     flex-direction: column;
+  }
+  
+  .UserNav {
+    align-items: center;
+    color: #f6f7f0;
+    display: flex;
+    gap: .35rem;
+  }
+  
+  .UserNav__Links {
+    align-items: center; 
+    display: flex;
+    gap: .2rem;
+  }
+  
+  .UserNav__Link {
+    align-items: center;
+    border-radius: 7px;
+    color: #d8dacf;
+    display: inline-flex;
+    font-size: .83rem;
+    font-weight: 600;
+    gap: .4rem;
+    min-height: 42px;
+    padding: 0 .65rem;
+    text-decoration: none;
+    transition: background .15s ease, color .15s ease;
+    white-space: nowrap;
+  }
+  
+  .UserNav__Link:hover {
+    background: rgb(255 255 255 / 8%);
+    color: #fff;
+  }
+  
+  .UserNav__Link.Is-Active { 
+    background: rgb(247 246 223 / 12%);
+    color: #f7f6df;
+  }
+  
+  .UserNav__Icon {
+    align-items: center;
+    color: #e2e3d6;
+    display: inline-flex;
+    font-size: 1rem;
+    justify-content: center;
+    width: 18px;
+  }
+  
+  .UserNav__Footer {
+    border-left: 1px solid rgb(255 255 255 / 17%);
+    margin-left: .35rem;
+    padding-left: .75rem;
+  }
+  
+  .UserNav__Logout {
+    background: transparent;
+    border: 1px solid rgb(255 255 255 / 23%);
+    border-radius: 7px;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: .82rem;
+    font-weight: 700;
+    min-height: 40px;
+    padding: 0 .75rem;
+  }
+  
+  .UserNav__Logout:hover {
+    background: rgb(255 255 255 / 9%);
+  }
+  
+  .UserNav__Link:focus-visible, .UserNav__Logout:focus-visible {
+    outline: 2px solid #e6e5c4;
+    outline-offset: 3px;
+  }
+  
+  .UserNav__Error {
+    color: #ffd1c9;
+    font-size: .82rem;
+    line-height: 1.5;
+    max-width: 220px;
   }
  
 }

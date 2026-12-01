@@ -29,9 +29,9 @@ export default function UserNavigation() {
   
   const profileType = profile.type;
   
-  return (
+  return ( 
     <>
-      <div className="UserNavigation">
+      <div className="UserNav">
         <div className="Menu_Nav_Link"><Link href="/dashboard">Dashboard</Link></div>
       
         <div className={ profileType === "Personal" ? "" : "Hide" }>

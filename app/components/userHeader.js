@@ -50,7 +50,7 @@ export default function UserHeader() {
           </span>
         </button>
 
-      </div>
+      </div> 
      
       <div id="Site-Mobile-Navigation" className={`SiteHeader__MobilePanel${menuOpen ? "Is-Open" : ""}`} aria-hidden={!menuOpen} ><UserNavigation /></div>
       
