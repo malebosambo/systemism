@@ -18,15 +18,6 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    
-    let isMounted = true;
-    // Subscribe to auth state changes
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-      
-      /*
-      if (!isMounted) return;
-      
-      console.log("Auth state changed", firebaseUser?.email);
       
       if (!firebaseUser) {
         
@@ -36,53 +27,6 @@ export function AuthProvider({ children }) {
         return;
         
       }
-      
-      try {
-        
-        await reload(firebaseUser);
-        
-        if (!firebaseUser.emailVerified) {
-          
-          await signOut(auth);
-          
-          if (isMounted) {
-            
-            setUser(null);
-            setProfile(null);
-            
-          }
-          
-          return;
-        }
-          
-        const dbProfile = await ReadProfile(firebaseUser);
-          
-        if (isMounted) {
-          
-          setProfile(dbProfile);
-          setUser(firebaseUser);
-          
-        }
-        
-        console.log("User profile loaded:", dbProfile);
-        
-      } catch (error) {
-        
-        console.error('Error fetching user data:', error);
-        
-        if (isMounted) {
-          
-          setUser(null);
-          setProfile(null);
-          
-        }
-      
-      } finally {
-        
-        if (isMounted) setLoading(false);
-        
-      }
-    */
     
     if (!auth) {
       setLoading(false);
@@ -99,17 +43,7 @@ export function AuthProvider({ children }) {
     );
 
     return unsubscribe;
-    
-    });
-    /*
-    // Cleanup subscription
-    return () => {
-      
-      isMounted = false;
-      unsubscribe();
-      
-    };
-    */
+  
   }, []);
 
   return (
@@ -122,11 +56,7 @@ export function AuthProvider({ children }) {
 }
 
 export function useAuth() {
-  /*
-  if (!context) {
-    throw new Error('useAuth must be used within AuthProvider');
-  }
-  */
+  
   return useContext(AuthContext);
   
 }
