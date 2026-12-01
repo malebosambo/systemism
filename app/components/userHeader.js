@@ -52,7 +52,7 @@ export default function UserHeader() {
 
       </div>
      
-      <div id="Site-Mobile-Navigation" className={`SiteHeader__MobilePanel${menuOpen ? "Is-Open" : ""}`} aria-hidden={!menuOpen} inert={!menuOpen}><UserNavigation /></div>
+      <div id="Site-Mobile-Navigation" className={`SiteHeader__MobilePanel${menuOpen ? "Is-Open" : ""}`} aria-hidden={!menuOpen} ><UserNavigation /></div>
       
        {menuOpen && (
         <button type="button" onClick={() => setMenuOpen(false)} className="SiteHeader__Backdrop" aria-label="Close navigation menu" />
