@@ -51,7 +51,7 @@ export default function Header() {
         </button>
       </div>
       
-      <div id="Site-Mobile-Navigation" className={`SiteHeader__MobilePanel${menuOpen ? "Is-Open" : ""}`} aria-hidden={!menuOpen} inert={!menuOpen}>
+      <div id="Site-Mobile-Navigation" className={`SiteHeader__MobilePanel${menuOpen ? "Is-Open" : ""}`} aria-hidden={!menuOpen}>
         <Navigation />
       </div>
       

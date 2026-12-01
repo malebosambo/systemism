@@ -35,8 +35,9 @@ export default function UserHeader() {
       
       <div className="UserHeader__Bar">
         
-        <Link href="/dashboard" className="UserHeader__Brand"><Image src={logo} alt="Company Logo" height={60} width={100} style={{ border: "1px solid #F9F9E1" }} /></Link>
-        
+        <Link href="/dashboard" className="UserHeader__Brand">
+          <Image src={logo} alt="Company Logo" height={60} width={100} style={{ border: "1px solid #F9F9E1" }} />
+        </Link>
         
         <div className="UserHeader__DesktopNav">
           <UserNavigation />

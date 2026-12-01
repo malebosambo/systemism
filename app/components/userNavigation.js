@@ -27,14 +27,12 @@ export default function UserNavigation() {
     return <div style={{ display: "none" }}>Loading...</div>
   }
   
-  const profileType = profile.type;
-  
   return ( 
     <>
       <div className="UserNav">
         <div className="Menu_Nav_Link"><Link href="/dashboard">Dashboard</Link></div>
       
-        <div className={ profileType === "Personal" ? "" : "Hide" }>
+        <div>
           <div className="Menu_Nav_Link"><Link href="/investments">Investments</Link></div>
           
           <div className="Menu_Nav_Link"><Link href="/market">Market</Link></div>
@@ -44,7 +42,7 @@ export default function UserNavigation() {
           <div className="Menu_Nav_Link"><Link href="/map">Map</Link></div>
         </div>
       
-        <div className={ profileType === "Business" ? "" : "Hide" }>
+        <div>
           <div className="Menu_Nav_Link"><Link href="/enterprise">Enterprises</Link></div>
           
           <div className="Menu_Nav_Link"><Link href="/funds">Funds</Link></div>

@@ -61,17 +61,16 @@ export default function Dashboard() {
         <div className="DashboardWelcome" aria-labelledby="Dashboard-Title">
           <div>
             <p className="DashboardEyebrow">Your Systemism account</p>
-            <h1 id="Dashboard-Title">Welcome, {greetingName}</h1>
-            <p className="DashboardWelcome__Summary">Heres a clear starting point for your { profile?.type === "Business" ? "business" : "personal" } journey.</p>
+            <h1 id="Dashboard-Title">Welcome</h1>
+            <p className="DashboardWelcome__Summary">Heres a clear starting point for your journey.</p>
           </div>
             
-          <div className="DashboardWelcome__Profile"><span className="DashboardProfileBadge">{ profile?.type || "Member" }</span><Link href="/profile/settings">Account settings <span aria-hidden="true">↗</span></Link>
+          <div className="DashboardWelcome__Profile"><span className="DashboardProfileBadge">Member</span><Link href="/profile/settings">Account settings <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
         
         { !profile ? 
         <div className="DashboardSetup">
-          <span aria-hidden="True">!</span>
           <div>
             <h2>Finish setting up your profile</h2>
             <p>Your account is signed in, but profile details could not be found.</p>
@@ -122,7 +121,7 @@ export default function Dashboard() {
             </div>
             <div>
               <span className="DashboardAccountStrip__Label">Profile</span>
-              <strong>{ profile.type || "Member" }</strong>
+              <strong>Member</strong>
             </div>
             <Link href="/profile/settings">Review account details <span aria-hidden="True">↗</span></Link>
           </div>
@@ -132,13 +131,13 @@ export default function Dashboard() {
       
       <div className="Account_Overview">
         
-        <h1>Hello, {profile.name || user.email}</h1>
+        <h1>Hello,</h1>
         
-        {!walletActivated ? <div><p>To interact with the features please activate your wallet.</p><div><button onClick={handleOnClick} className="HomeButton HomeButton--Primary">Activate Wallet</button></div></div> : <WalletGateway />}
+        {!walletActivated ? <div><p>To interact with the features please activate your wallet.</p><div><button className="HomeButton HomeButton--Primary">Activate Wallet</button></div></div> : <WalletGateway />}
         
       </div>
       
-      <div className={ profileType == "Personal" ? "Personal" : "Hide" }>
+      <div>
         
         <div className="Feature_Disabled">
           
@@ -158,7 +157,7 @@ export default function Dashboard() {
         
         </div>
         
-        <div className="Marketplace_Overview">
+        <div className="Feature_Disabled">
           
           <h3>Marketplace: Promotions</h3>
           
@@ -168,7 +167,7 @@ export default function Dashboard() {
           
         </div>
         
-        <div className={ walletActivated ? "Programs_Overview" : "Feature_Disabled" }>
+        <div className="Feature_Disabled">
           
           <Link href="/programs/browse" className="HomeButton HomeButton--Secondary">Browse</Link>
           
@@ -180,7 +179,7 @@ export default function Dashboard() {
         
         </div>
         
-        <div className="Map_Overview">
+        <div className="Feature_Disabled">
           
           <h3>Map: Trending</h3>
           
@@ -192,7 +191,7 @@ export default function Dashboard() {
         
       </div>
       
-      <div className={ profileType == "Business" ? "Business" : "Hide" }>
+      <div>
         
         <div className="Feature_Disabled">
           
@@ -210,7 +209,7 @@ export default function Dashboard() {
         
         </div>
       
-        <div className="Inventory_Overview">
+        <div className="Feature_Disabled">
           
           <Link href="/inventory/add" className="HomeButton HomeButton--Secondary">Add</Link>
           
@@ -222,7 +221,7 @@ export default function Dashboard() {
         
         </div>
       
-        <div className="Enterprise_Overview">
+        <div className="Feature_Disabled">
           
           <Link href="/enterprise/add" className="HomeButton HomeButton--Secondary">Add</Link>
           
@@ -234,7 +233,7 @@ export default function Dashboard() {
         
         </div>
         
-        <div className="Hub_Overview">
+        <div className="Feature_Disabled">
           
           <h3>Hub: Tasks</h3>
           
@@ -244,9 +243,9 @@ export default function Dashboard() {
           
         </div>
         
-        <div className="Listings_Overview">
+        <div className="Feature_Disabled">
           
-          <Link href="/listing/add" className="HomeButton HomeButton--Secondary">Link</Link>
+          <Link href="/listing/add" className="HomeButton HomeButton--Secondary">List</Link>
           
           <h3>Listings: Approved</h3>
           

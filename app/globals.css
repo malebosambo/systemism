@@ -99,7 +99,7 @@ ul {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: 55vh;
+    height: 100%;
     padding: 2rem;
     text-align: center;
   }
