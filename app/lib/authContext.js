@@ -22,38 +22,25 @@ export function AuthProvider({ children }) {
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       if (!isMounted) return;
 
-      if (!firebaseUser) {
-        setUser(null);
-        setProfile(null);
-        setLoading(false);
-        return;
-      }
+      console.log("Auth state changed", firebaseUser?.name);
 
-      try {
-        await reload(firebaseUser);
-
-        if (!firebaseUser.emailVerified) {
-          await signOut(auth);
-          if (!isMounted) return;
-          setUser(null);
-          setProfile(null);
-          setLoading(false);
-          return;
-        }
-
-        const dbProfile = await ReadProfile(firebaseUser);
-        if (!isMounted) return;
-
+      if (firebaseUser) {
         setUser(firebaseUser);
-        setProfile(dbProfile);
-      } catch (error) {
-        console.error("Error fetching user data:", error);
-        if (!isMounted) return;
+
+        try {
+          const dbProfile = await ReadProfile({ email: firebaseUser.email });
+          if (isMounted) setProfile(dbProfile);
+          console.log("User profile loaded:", dbProfile);
+        } catch (error) {
+          console.error("Error fetching user data:", error);
+          if (isMounted) setProfile({});
+        }
+      } else {
+        console.log("User logged out.");
         setUser(null);
         setProfile(null);
-      } finally {
-        if (isMounted) setLoading(false);
       }
+      if (isMounted) setLoading(false);
     });
 
     return () => {
