@@ -18,6 +18,10 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+
+    let isMounted = true;
+
+    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       
       if (!firebaseUser) {
         
@@ -43,6 +47,8 @@ export function AuthProvider({ children }) {
     );
 
     return unsubscribe;
+
+    });
   
   }, []);
 
