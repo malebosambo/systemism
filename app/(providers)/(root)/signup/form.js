@@ -20,7 +20,7 @@ export default function SignupForm() {
     surname: "",
     email: "",
     cellphone: "",
-    type: "Personal",
+    type: "",
     password: "",
   });
 
@@ -51,7 +51,14 @@ export default function SignupForm() {
         email,
         password,
       );
+      
       firebaseUser = userCredential.user;
+
+      await sendEmailVerification(firebaseUser, {
+        url: `${window.location.origin}/login`,
+        handleCodeInApp: false
+        }
+      );
 
       // Write the profile first. Firebase Auth and Firestore are separate
       // systems, so this ensures the profile is never skipped because of an
@@ -77,30 +84,10 @@ export default function SignupForm() {
         },
       });
 
-      try {
-        await sendEmailVerification(firebaseUser, {
-          url: `${window.location.origin}/login`,
-          handleCodeInApp: false,
-        });
-      } catch (verificationError) {
-        // The account and profile are complete. The user can request another
-        // verification email from the verify-email page.
-        console.error("Verification email error:", verificationError);
-      }
-
       await signOut(auth);
       router.replace("/verify-email");
     } catch (error) {
       console.error("Signup error:", error);
-
-      // Avoid leaving an Auth-only account when the profile write fails.
-      if (firebaseUser && (error.code?.startsWith("permission-") || error.code === "permission-denied")) {
-        try {
-          await deleteUser(firebaseUser);
-        } catch (cleanupError) {
-          console.error("Unable to clean up unprovisioned Firebase user:", cleanupError);
-        }
-      }
 
       setError(getSignUpErrorMessage(error));
       setIsLoading(false);
