@@ -28,7 +28,7 @@ export function AuthProvider({ children }) {
         setUser(firebaseUser);
 
         try {
-          const dbProfile = await ReadProfile({ email: firebaseUser.email });
+          const dbProfile = await ReadProfile({ uid: firebaseUser.email });
           if (isMounted) setProfile(dbProfile);
           console.log("User profile loaded:", dbProfile);
         } catch (error) {
