@@ -200,7 +200,7 @@ export default function Dashboard() {
         
       </div>
       
-      <div className="Account_Overview">
+      <div className="Hide">
         
         <h1>Hello,</h1>
         
