@@ -1,12 +1,81 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import Link from 'next/link';
 import Image from "next/image";
 import { useRouter, redirect } from "next/navigation";
 import { useAuth } from "@/app/lib/authContext";
 import { UpdateProfile } from "@/app/lib/firestore";
 import WalletGateway from "@/app/components/walletGateway";
+
+const personalShortcuts = [
+  {
+    title: "Investments",
+    description: "Browse opportunities and keep track of your investment journey.",
+    href: "/investments",
+    action: "View investments",
+    mark: "↗"
+  },
+  {
+    title: "Marketplace",
+    description: "Explore products and services from the Systemism community.",
+    href: "/market",
+    action: "Explore marketplace",
+    mark: "▦"
+  },
+  {
+    title: "Programs",
+    description: "Find learning opportunities and manage your enrolments.",
+    href: "/programs",
+    action: "View programs",
+    mark: "▤"
+  },
+  {
+    title: "Directory map",
+    description: "Discover businesses and services around you.",
+    href: "/map",
+    action: "Open directory",
+    mark: "⌖"
+  }
+];
+
+const businessShortcuts = [
+  {
+    title: "Enterprises",
+    description: "Add an enterprise and keep its verification details organised.",
+    href: "/enterprise",
+    action: "Manage enterprises",
+    mark: "▣"
+  },
+  {
+    title: "Funding",
+    description: "Review funding activity and explore available pathways.",
+    href: "/funds",
+    action: "View funding",
+    mark: "↗"
+  },
+  {
+    title: "Inventory",
+    description: "Manage products and prepare them for the marketplace.",
+    href: "/inventory",
+    action: "Manage inventory",
+    mark: "▦"
+  },
+  {
+    title: "Business hub",
+    description: "Continue building your business with useful tools and tasks.",
+    href: "/hub",
+    action: "Open business hub",
+    mark: "◈"
+  },
+  {
+    title: "Listings",
+    description: "Manage your business listings and their review status.",
+    href: "/listings",
+    action: "Manage listings",
+    mark: "▤"
+  }
+];
 
 export default function Dashboard() {
   
@@ -22,6 +91,8 @@ export default function Dashboard() {
     }
   
   }, [user, loading, router]);
+
+  const shortcuts = useMemo(() => profile?.type === "Business" ? businessShortcuts : personalShortcuts, [profile?.type]);
   
   if (loading || !user) {
     return <div>Loading...</div>
