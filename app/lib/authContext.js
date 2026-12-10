@@ -40,8 +40,9 @@ export function AuthProvider({ children }) {
 
             return;
           }
-          
-          const dbProfile = await ReadProfile(firebaseUser);
+
+          const uid = firebaseUser.uid;
+          const dbProfile = await ReadProfile(uid);
           if (isMounted) setProfile(dbProfile);
           console.log("User profile loaded:", dbProfile);
         } catch (error) {
