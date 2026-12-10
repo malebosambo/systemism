@@ -3,7 +3,7 @@ import { db } from "../../firebase";
 
 export async function ReadProfile(data) {
   
-  const id = data.uid;
+  const id = data;
   console.log(data);
   
   const profile = await getDoc(doc(db, "Profiles", id));
