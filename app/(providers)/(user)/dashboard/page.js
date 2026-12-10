@@ -94,10 +94,6 @@ export default function Dashboard() {
 
   const shortcuts = useMemo(() => profile?.type === "Business" ? businessShortcuts : personalShortcuts, [profile?.type]);
   
-  if (loading || !user) {
-    return <div>Loading...</div>
-  }
-  
   const greetingName = profile?.name?.trim() || user.displayName || user.email || "there";
   const walletActivated = profile?.walletActivated === true;
   
@@ -132,7 +128,7 @@ export default function Dashboard() {
         <div className="DashboardWelcome" aria-labelledby="Dashboard-Title">
           <div>
             <p className="DashboardEyebrow">Your Systemism account</p>
-            <h1 id="Dashboard-Title">Welcome</h1>
+            <h1 id="Dashboard-Title">Welcome, {greetingName}</h1>
             <p className="DashboardWelcome__Summary">Heres a clear starting point for your journey.</p>
           </div>
             
@@ -208,7 +204,7 @@ export default function Dashboard() {
         
       </div>
       
-      <div>
+      <div className="Hide">
         
         <div className="Feature_Disabled">
           
@@ -262,7 +258,7 @@ export default function Dashboard() {
         
       </div>
       
-      <div>
+      <div className="Hide">
         
         <div className="Feature_Disabled">
           
