@@ -39,6 +39,13 @@ export default function LoginForm() {
       
       const profile = await ReadProfile(firebaseUser.uid);
 
+      if (!profile) {
+        await signOut(auth);
+        throw new Error(
+          "Your account profile could not be found. Please contact support.",
+        );
+      }
+
       const emailVerified = { emailVerified: true };
       
       if (!profile.emailVerified) {
