@@ -52,13 +52,7 @@ export default function SignupForm() {
         password,
       );
       
-      const firebaseUser = userCredential.user;
-
-      await sendEmailVerification(firebaseUser, {
-        url: `${window.location.origin}/login`,
-        handleCodeInApp: false
-        }
-      );
+      firebaseUser = userCredential.user;
 
       // Write the profile first. Firebase Auth and Firestore are separate
       // systems, so this ensures the profile is never skipped because of an
@@ -83,6 +77,15 @@ export default function SignupForm() {
           holder: "",
         },
       });
+
+      try {
+        await sendEmailVerification(firebaseUser, {
+          url: `${window.location.origin}/login`,
+          handleCodeInApp: false,
+        });
+      } catch (verificationError) {
+        console.error("Verification email error:", verificationError);
+      }
 
       await signOut(auth);
       router.replace("/verify-email");
