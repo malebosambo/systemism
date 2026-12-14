@@ -52,7 +52,7 @@ export default function SignupForm() {
         password,
       );
       
-      firebaseUser = userCredential.user;
+      const firebaseUser = userCredential.user;
 
       await sendEmailVerification(firebaseUser, {
         url: `${window.location.origin}/login`,
