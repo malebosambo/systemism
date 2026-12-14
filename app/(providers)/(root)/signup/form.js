@@ -41,8 +41,6 @@ export default function SignupForm() {
     setError("");
     setIsLoading(true);
 
-    let firebaseUser = null;
-
     try {
       await setPersistence(auth, browserLocalPersistence);
 
@@ -52,7 +50,7 @@ export default function SignupForm() {
         password,
       );
       
-      firebaseUser = userCredential.user;
+      const firebaseUser = userCredential.user;
 
       // Write the profile first. Firebase Auth and Firestore are separate
       // systems, so this ensures the profile is never skipped because of an
