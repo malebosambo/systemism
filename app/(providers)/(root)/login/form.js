@@ -37,7 +37,7 @@ export default function LoginForm() {
         return;
       }
       
-      const profile = await ReadProfile(firebaseUser);
+      const profile = await ReadProfile(firebaseUser.uid);
 
       const emailVerified = { emailVerified: true };
       
