@@ -45,16 +45,22 @@ export function AuthProvider({ children }) {
           const dbProfile = await ReadProfile(uid);
           if (isMounted) setProfile(dbProfile);
           console.log("User profile loaded:", dbProfile);
+          
         } catch (error) {
+          
           console.error("Error fetching user data:", error);
-          if (isMounted) setProfile({});
+          if (isMounted) setProfile(null);
+          
         }
       } else {
+        
         console.log("User logged out.");
         setUser(null);
         setProfile(null);
       }
+      
       if (isMounted) setLoading(false);
+      
     });
 
     return () => {
