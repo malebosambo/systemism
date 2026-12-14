@@ -5,6 +5,10 @@ export async function ReadProfile(data) {
   
   const id = data;
   console.log(data);
+
+  if (id === "") {
+    throw new Error("Cannot fetch Firestore profile with empty id string.");
+  }
   
   const profile = await getDoc(doc(db, "Profiles", id));
   
