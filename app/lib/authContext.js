@@ -17,34 +17,30 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    let isMounted = true;
+    if (!auth) {
+      setLoading(false);
+      return undefined;
+    }
 
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-      if (!isMounted) return;
-
-      console.log("Auth state changed", firebaseUser?.name);
 
       if (firebaseUser) {
         setUser(firebaseUser);
 
         try {
+          
           await reload(firebaseUser);
 
           if (!firebaseUser.emailVerified) {
             await signOut(auth);
 
-            if (isMounted) {
-              setUser(null);
-              setProfile(null);
-            }
-
             return;
           }
 
-          const uid = firebaseUser.uid;
-          const dbProfile = await ReadProfile(uid);
-          if (isMounted) setProfile(dbProfile);
-          console.log("User profile loaded:", dbProfile);
+          const id = firebaseUser.uid;
+          const profile = await ReadProfile(id);
+          setProfile(profile);
+          console.log("User profile loaded:", profile);
           
         } catch (error) {
           
@@ -52,19 +48,20 @@ export function AuthProvider({ children }) {
           if (isMounted) setProfile(null);
           
         }
+        
       } else {
         
         console.log("User logged out.");
         setUser(null);
         setProfile(null);
+        
       }
-      
-      if (isMounted) setLoading(false);
+
+      setLoading(false);
       
     });
 
     return () => {
-      isMounted = false;
       unsubscribe();
     };
   }, []);
