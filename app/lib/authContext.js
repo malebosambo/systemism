@@ -17,59 +17,27 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    let isMounted = true;
-    let authChangeId = 0;
+    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+      setUser(firebaseUser);
+      setLoading(true);
 
-    const unsubscribe = onAuthStateChanged(
-      auth,
-      async (firebaseUser) => {
-        const currentChangeId = ++authChangeId;
-
-        if (!firebaseUser) {
-          setUser(null);
-          setProfile(null);
-          setLoading(false);
-          return;
-        }
-
-        setUser(firebaseUser);
+      if (!firebaseUser) {
         setProfile(null);
-        setLoading(true);
-
-        try {
-          const dbProfile = await ReadProfile(firebaseUser);
-
-          if (isMounted && currentChangeId === authChangeId) {
-            setProfile(dbProfile);
-          }
-        } catch (error) {
-          console.error("Error fetching user profile:", error);
-
-          if (isMounted && currentChangeId === authChangeId) {
-            setProfile(null);
-          }
-        } finally {
-          if (isMounted && currentChangeId === authChangeId) {
-            setLoading(false);
-          }
-        }
-      },
-      (error) => {
-        console.error("Error observing authentication state:", error);
-
-        if (isMounted) {
-          setUser(null);
-          setProfile(null);
-          setLoading(false);
-        }
+        setLoading(false);
+        return;
       }
-    );
 
-    return () => {
-      isMounted = false;
-      authChangeId++;
-      unsubscribe();
-    };
+      try {
+        setProfile(await ReadProfile(firebaseUser.uid));
+      } catch (error) {
+        console.error("Error fetching user profile:", error);
+        setProfile(null);
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    return unsubscribe;
   }, []);
 
   return (
