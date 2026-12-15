@@ -41,8 +41,6 @@ export default function SignupForm() {
     setError("");
     setIsLoading(true);
 
-    let firebaseUser = null;
-
     try {
       await setPersistence(auth, browserLocalPersistence);
 
@@ -85,7 +83,7 @@ export default function SignupForm() {
       });
 
       await signOut(auth);
-      router.replace("/verify-email");
+      router.push("/verify-email");
     } catch (error) {
       console.error("Signup error:", error);
 
