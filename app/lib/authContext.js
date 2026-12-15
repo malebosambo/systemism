@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { onAuthStateChanged, reload, signOut } from "firebase/auth";
+import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../../firebase";
 import { ReadProfile } from "./firestore";
 
@@ -18,53 +18,56 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     let isMounted = true;
+    let authChangeId = 0;
 
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-      if (!isMounted) return;
+    const unsubscribe = onAuthStateChanged(
+      auth,
+      async (firebaseUser) => {
+        const currentChangeId = ++authChangeId;
 
-      console.log("Auth state changed", firebaseUser?.name);
+        if (!firebaseUser) {
+          setUser(null);
+          setProfile(null);
+          setLoading(false);
+          return;
+        }
 
-      if (firebaseUser) {
         setUser(firebaseUser);
+        setProfile(null);
+        setLoading(true);
 
         try {
-          await reload(firebaseUser);
+          const dbProfile = await ReadProfile(firebaseUser);
 
-          if (!firebaseUser.emailVerified) {
-            await signOut(auth);
-
-            if (isMounted) {
-              setUser(null);
-              setProfile(null);
-            }
-
-            return;
+          if (isMounted && currentChangeId === authChangeId) {
+            setProfile(dbProfile);
           }
-
-          const uid = firebaseUser.uid;
-          const dbProfile = await ReadProfile(uid);
-          if (isMounted) setProfile(dbProfile);
-          console.log("User profile loaded:", dbProfile);
-          
         } catch (error) {
-          
-          console.error("Error fetching user data:", error);
-          if (isMounted) setProfile(null);
-          
+          console.error("Error fetching user profile:", error);
+
+          if (isMounted && currentChangeId === authChangeId) {
+            setProfile(null);
+          }
+        } finally {
+          if (isMounted && currentChangeId === authChangeId) {
+            setLoading(false);
+          }
         }
-      } else {
-        
-        console.log("User logged out.");
-        setUser(null);
-        setProfile(null);
+      },
+      (error) => {
+        console.error("Error observing authentication state:", error);
+
+        if (isMounted) {
+          setUser(null);
+          setProfile(null);
+          setLoading(false);
+        }
       }
-      
-      if (isMounted) setLoading(false);
-      
-    });
+    );
 
     return () => {
       isMounted = false;
+      authChangeId++;
       unsubscribe();
     };
   }, []);
