@@ -81,7 +81,6 @@ export function AuthProvider({ children }) {
         if (isMounted) setLoading(false);
         
       }
-    */
     
     if (!auth) {
       setLoading(false);
