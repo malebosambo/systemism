@@ -86,11 +86,11 @@ export default function Dashboard() {
   
   useEffect(() => {
 
-    if (!loading && !user) {
+    if (!loading && !user && !profile) {
       router.replace("/login");
     }
   
-  }, [user, loading, router]);
+  }, [user, profile, loading, router]);
 
   const shortcuts = useMemo(() => profile?.type === "Business" ? businessShortcuts : personalShortcuts, [profile?.type]);
   
