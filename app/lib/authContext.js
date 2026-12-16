@@ -22,37 +22,36 @@ export function AuthProvider({ children }) {
     // Subscribe to auth state changes
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       
-      if (!firebaseUser) {
+      if (firebaseUser) {
+
+        setUser(firebaseUser);
+      
+        try {
         
+          if (!firebaseUser.emailVerified) {
+          
+            await signOut(auth);
+          
+            return;
+          }
+          
+          const firestoreProfile = await ReadProfile(firebaseUser.uid);
+          
+          setProfile(firestoreProfile);
+        
+          console.log("User profile loaded:", firestoreProfile);
+        
+        } catch (error) {
+        
+          console.error('Error fetching user data:', error);
+      
+        }
+
+      } else {
+
         setUser(null);
         setProfile(null);
-        setLoading(false);
-        return;
-        
-      }
-      
-      try {
-        
-        await reload(firebaseUser);
-        
-        if (!firebaseUser.emailVerified) {
-          
-          await signOut(auth);
-          
-          return;
-        }
-          
-        const firestoreProfile = await ReadProfile(firebaseUser.uid);
-          
-        setProfile(firestoreProfile);
-        setUser(firebaseUser);
-        
-        console.log("User profile loaded:", firestoreProfile);
-        
-      } catch (error) {
-        
-        console.error('Error fetching user data:', error);
-      
+
       }
     
     });
