@@ -54,8 +54,6 @@ export function AuthProvider({ children }) {
         console.error('Error fetching user data:', error);
       
       }
-
-      setLoading(false);
     
     });
 
