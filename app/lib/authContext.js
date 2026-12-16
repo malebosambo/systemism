@@ -18,9 +18,13 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+
+    let isMounted = true;
     
     // Subscribe to auth state changes
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+
+      if (!isMounted) return;
       
       if (firebaseUser) {
 
@@ -37,7 +41,7 @@ export function AuthProvider({ children }) {
           
           const firestoreProfile = await ReadProfile(firebaseUser.uid);
           
-          setProfile(firestoreProfile);
+          if (isMounted) setProfile(firestoreProfile);
         
           console.log("User profile loaded:", firestoreProfile);
         
@@ -53,10 +57,15 @@ export function AuthProvider({ children }) {
         setProfile(null);
 
       }
+
+      if (isMounted) setLoading(false);
     
     });
 
-    return unsubscribe();
+    return () => {
+      isMounted = false;
+      unsubscribe();
+    }
     
   }, []);
 
